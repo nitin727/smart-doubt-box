@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>Smart Doubt Box</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+
+<!-- AOS Animation CSS -->
+<link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+</head>
+
+<body>
+
+<nav>
+<h2>Smart Doubt Box</h2>
+<ul>
+<li><a href="index.html">Home</a></li>
+<li><a href="features.html">Features</a></li>
+<li><a href="contact.html">Contact</a></li>
+</ul>
+</nav>
+
+<div class="hero">
+
+<h3 style="
+color:white;
+font-weight:600;
+margin-bottom:20px;
+line-height:1.8;
+text-shadow:0 2px 5px rgba(0,0,0,0.4);
+">
+Jaihind College of Engineering  
+<br>
+Computer Department  
+<br>
+EPD Project
+</h3>
+<div style="margin-top:40px;">
+  <input type="text" id="question" placeholder="Apna doubt likho..." style="padding:10px;width:60%;">
+  <button onclick="askAI()" class="btn">Ask AI</button>
+
+  <p id="answer" style="margin-top:20px;color:white;"></p>
+</div>
+
+<h1 data-aos="fade-up">Instant Solutions,<br>Collaborative Learning</h1>
+
+<p data-aos="fade-up" data-aos-delay="200">
+AI-powered platform to solve doubts smarter and faster.
+</p>
+
+<a href="features.html" class="btn" data-aos="fade-up" data-aos-delay="400">Explore</a>
+
+</div>
+
+<section>
+<h2 data-aos="fade-right">Our Mission</h2>
+<p data-aos="fade-left">
+We empower learners and mentors together by encouraging collaboration and faster problem solving.
+</p>
+</section>
+
+<footer>
+© 2026 Smart Doubt Box  
+<br>
+Jaihind College of Engineering  
+<br>
+Computer Department – EPD Project
+</footer>
+
+<!-- AOS Script -->
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script>
+AOS.init();
+</script>
+
+</body>
+</html>
+<script>
+async function askAI() {
+  const question = document.getElementById("question").value;
+
+  const res = await fetch("http://localhost:5000/ask", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({ question })
+  });
+
+  const data = await res.json();
+
+  document.getElementById("answer").innerText = data.answer;
+}
+</script>

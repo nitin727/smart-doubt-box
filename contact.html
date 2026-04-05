@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact - Smart Doubt Box</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<nav>
+    <h2>Smart Doubt Box</h2>
+    <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="features.html">Features</a></li>
+        <li><a href="contact.html">Contact</a></li>
+    </ul>
+</nav>
+
+<section>
+    <h2>Contact Us</h2>
+
+    <form id="contactForm">
+        <input type="text" id="name" placeholder="Your Name" required>
+        <input type="email" id="email" placeholder="Your Email" required>
+        <textarea id="message" rows="5" placeholder="Your Message" required></textarea>
+        <button type="submit">Send Message</button>
+    </form>
+
+</section>
+
+<footer>
+    © 2026 Smart Doubt Box
+</footer>
+
+<!-- Firebase Module Script -->
+<script type="module">
+
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import { getFirestore, collection, addDoc } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyCmsoYmNXXdacFEtoZpF_GaGJt3KxVhXUs",
+  authDomain: "smart-doubt-box.firebaseapp.com",
+  projectId: "smart-doubt-box",
+  storageBucket: "smart-doubt-box.appspot.com",
+  messagingSenderId: "704559097919",
+  appId: "1:704559097919:web:3f1d8214108716b864308a"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+const form = document.getElementById("contactForm");
+
+form.addEventListener("submit", async (e) => {
+  e.preventDefault();
+
+  const name = document.getElementById("name").value;
+  const email = document.getElementById("email").value;
+  const message = document.getElementById("message").value;
+
+  try {
+    await addDoc(collection(db, "messages"), {
+      name: name,
+      email: email,
+      message: message,
+      timestamp: new Date()
+    });
+
+    alert("Message Sent Successfully!");
+    form.reset();
+
+  } catch (error) {
+    alert("Error sending message!");
+    console.error(error);
+  }
+});
+
+</script>
+
+</body>
+</html>

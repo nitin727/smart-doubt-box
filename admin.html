@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Admin Panel - Smart Doubt Box</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<nav>
+<h2>Admin Panel</h2>
+<ul>
+<li><a href="index.html">Home</a></li>
+<li><a href="features.html">Features</a></li>
+<li><a href="contact.html">Contact</a></li>
+</ul>
+</nav>
+
+<section>
+<h2>Submitted Messages</h2>
+<div id="messages">Loading...</div>
+</section>
+
+<footer>
+© 2026 Smart Doubt Box
+</footer>
+
+<script type="module">
+
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import { 
+  getFirestore, 
+  collection, 
+  getDocs, 
+  query, 
+  orderBy,
+  deleteDoc,
+  doc
+} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyCmsoYmNXXdacFEtoZpF_GaGJt3KxVhXUs",
+  authDomain: "smart-doubt-box.firebaseapp.com",
+  projectId: "smart-doubt-box",
+  storageBucket: "smart-doubt-box.appspot.com",
+  messagingSenderId: "704559097919",
+  appId: "1:704559097919:web:3f1d8214108716b864308a"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+async function loadMessages(){
+
+  const container = document.getElementById("messages");
+  container.innerHTML = "Loading...";
+
+  const q = query(
+    collection(db, "messages"),
+    orderBy("timestamp", "desc")
+  );
+
+  const querySnapshot = await getDocs(q);
+
+  container.innerHTML = "";
+
+  querySnapshot.forEach((messageDoc)=>{
+
+    const data = messageDoc.data();
+
+    let time = "No Time";
+
+    if(data.timestamp && data.timestamp.seconds){
+      const date = new Date(data.timestamp.seconds * 1000);
+      time = date.toLocaleString();
+    }
+
+    container.innerHTML += `
+    <div style="background:#fff;padding:15px;margin:15px 0;border-radius:10px;box-shadow:0 4px 10px rgba(0,0,0,0.1)">
+      <h3>${data.name || "No Name"}</h3>
+      <p><b>Email:</b> ${data.email || "No Email"}</p>
+      <p><b>Message:</b> ${data.message || "No Message"}</p>
+      <p style="font-size:12px;color:gray">${time}</p>
+
+      <button onclick="deleteMessage('${messageDoc.id}')"
+      style="margin-top:10px;padding:8px 12px;border:none;background:red;color:white;border-radius:5px;cursor:pointer;">
+      Delete
+      </button>
+    </div>
+    `;
+  });
+
+}
+
+// DELETE FUNCTION
+async function deleteMessage(id){
+
+  const confirmDelete = confirm("Delete this message?");
+
+  if(confirmDelete){
+    await deleteDoc(doc(db, "messages", id));
+    loadMessages();
+  }
+}
+
+// make global for button click
+window.deleteMessage = deleteMessage;
+
+// load messages
+loadMessages();
+
+</script>
+
+</body>
+</html>
