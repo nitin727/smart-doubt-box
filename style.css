@@ -116,3 +116,17 @@ form button{
 form button:hover{
     background:#00b4d8;
 }
+.btn {
+  padding: 10px 20px;
+  margin: 5px;
+  background: linear-gradient(135deg, #6a11cb, #2575fc);
+  color: white;
+  border-radius: 25px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.btn:hover {
+  transform: scale(1.05);
+}
